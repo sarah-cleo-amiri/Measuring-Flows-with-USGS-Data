@@ -1,9 +1,9 @@
 <p align="center">
-  <a href="https://sarah-cleo.github.io/Measuring-Flows-with-USGS-Data/"><img src="assets/banner.png" width="100%" alt="Measuring Flows at the Land-Sea Interface. Paper-cut layers of the real Ventura River terrain under a lavender sky, with the sun rising over the ridge."></a>
+  <a href="https://sarah-cleo-amiri.github.io/Measuring-Flows-with-USGS-Data/"><img src="assets/banner.png" width="100%" alt="Measuring Flows at the Land-Sea Interface. Paper-cut layers of the real Ventura River terrain under a lavender sky, with the sun rising over the ridge."></a>
 </p>
 
 <p align="center">
-  <a href="https://sarah-cleo.github.io/Measuring-Flows-with-USGS-Data/dashboard/"><img src="assets/button-dashboard.svg" height="52" alt="Open the live dashboard"></a>
+  <a href="https://sarah-cleo-amiri.github.io/Measuring-Flows-with-USGS-Data/dashboard/"><img src="assets/button-dashboard.svg" height="52" alt="Open the live dashboard"></a>
   &nbsp;
   <a href="src/"><img src="assets/button-code.svg" height="52" alt="Read the code"></a>
 </p>
