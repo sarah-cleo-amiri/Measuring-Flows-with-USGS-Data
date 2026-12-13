@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Measuring Flows at the Land-Sea Interface</title>
+<meta name="description" content="A century of USGS records from Point Conception to Malibu: how water and sediment move from the Transverse Ranges to the Santa Barbara Channel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+/* Landing page. Same world as the dashboard: a drifting cubehelix mesh (start 0.4, rotation -1.0, hue 2.0),
+   the paper-cut Ventura River skyline under a lavender deep-classic sky, and one way in: the Dashboard button. */
+:root{
+  --page:#18307a; --paper:#ffefd5; --ink:#1c1930;
+  --lift:0 1px 2px rgba(10,12,40,.10),0 14px 34px rgba(10,12,40,.22);
+  --display:"Abril Fatface","Playfair Display",Georgia,"Times New Roman",serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+html{background:var(--page)}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100svh;background:var(--page);color:#fff;font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.mesh{position:fixed;inset:-14%;z-index:0;pointer-events:none;background-color:#18307a;
+  background-image:
+    radial-gradient(38% 42% at 6% 94%,#e1ad52 0%,rgba(225,173,82,0) 100%),
+    radial-gradient(34% 36% at 20% 66%,#acb32d 0%,rgba(172,179,45,0) 100%),
+    radial-gradient(42% 30% at 34% 36%,#35b72a 0%,rgba(53,183,42,0) 100%),
+    radial-gradient(40% 32% at 62% 26%,#009566 0%,rgba(0,149,102,0) 100%),
+    radial-gradient(36% 34% at 90% 16%,#00747f 0%,rgba(0,116,127,0) 100%),
+    radial-gradient(46% 44% at 82% 72%,#035086 0%,rgba(3,80,134,0) 100%),
+    radial-gradient(40% 40% at 46% 92%,#152d75 0%,rgba(21,45,117,0) 100%);
+  animation:drift 70s ease-in-out infinite alternate;will-change:transform}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(2.5%,-3%,0) scale(1.07) rotate(2deg)}100%{transform:translate3d(-2%,2.5%,0) scale(1.03) rotate(-1.5deg)}}
+.stage{position:relative;z-index:1;min-height:100vh;min-height:100svh;box-sizing:border-box;max-width:1120px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 28px;
+  display:flex;flex-direction:column;justify-content:center;gap:26px}
+.eyebrow{font:500 11.5px/1 var(--body);letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.byline{color:#fff;font-weight:600;font-size:clamp(12.5px,1.5vw,14.5px);letter-spacing:.11em;line-height:1.6}
+h1{font:400 clamp(38px,6.4vw,66px)/1.06 var(--display);letter-spacing:.005em;margin:0;text-wrap:balance}
+.intro{display:flex;flex-direction:column;gap:12px}
+.hero{position:relative;border-radius:24px;overflow:hidden;line-height:0;box-shadow:var(--lift);border:3px solid #fff;width:86%;align-self:center}
+.hero svg{display:block;width:100%;height:auto;overflow:hidden}
+.pp{position:absolute;right:14px;bottom:14px;line-height:1;font:500 12px var(--body);color:#fff;background:rgba(12,10,26,.42);border:0;border-radius:10px;padding:8px 11px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pp:hover{background:rgba(12,10,26,.6)}
+.below{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;width:86%;align-self:center}
+.lede{max-width:56ch;margin:0;font-size:17px;color:rgba(255,255,255,.92);min-width:0}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--paper);color:var(--ink);text-decoration:none;
+  font:600 17px/1 var(--body);letter-spacing:.01em;border-radius:999px;padding:16px 26px;box-shadow:var(--lift);
+  transition:transform .15s ease,box-shadow .15s ease}
+.btn span{transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(10,12,40,.12),0 18px 38px rgba(10,12,40,.28)}
+.btn:hover span{transform:translateX(3px)}
+.btn:focus-visible,.code:focus-visible,.pp:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.code{font:500 14px/1 var(--body);color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.55);padding-bottom:3px}
+.code:hover{border-bottom-color:#fff}
+footer{position:relative;z-index:1;max-width:1120px;margin:0 auto;box-sizing:border-box;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 22px;
+  font-size:12px;color:rgba(255,255,255,.78);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+@media (max-width:820px){.hero,.below{width:100%}.stage{justify-content:flex-start;padding-top:28px}}
+@media (prefers-reduced-motion:reduce){.mesh{animation:none}.btn,.btn span{transition:none}.btn:hover,.btn:hover span{transform:none}}
+</style>
+</head>
+<body>
+<div class="mesh" aria-hidden="true"></div>
+<main class="stage">
+  <section class="intro">
+    <span class="eyebrow byline">Point Conception to Malibu · A century of USGS records · Author: Sarah Cleo Amiri</span>
+    <h1>Measuring Flows at the Land-Sea Interface</h1>
+  </section>
+
+  <div class="hero">
+    <svg id="scene" viewBox="0 0 680 330" role="img" aria-label="Paper-cut layers of the real Ventura River skyline seen from the Santa Barbara Channel, under a sky that cycles slowly through sunrise, day and sunset"></svg>
+    <button class="pp" id="pp" type="button">Pause</button>
+  </div>
+
+  <div class="below">
+    <p class="lede">How water and sediment move from the Transverse Ranges to the Santa Barbara Channel, told through a century of public USGS records.</p>
+    <div class="go">
+      <a class="btn" href="dashboard/">Dashboard <span aria-hidden="true">→</span></a>
+      <a class="code" id="code" href="#" hidden>Code on GitHub</a>
+    </div>
+  </div>
+</main>
+<footer><span>Sarah Cleo Amiri · Data: USGS Water Data APIs (v1), 3DEP and the Watershed Boundary Dataset</span><span>The skyline is the real Ventura River terrain, cut into bands by distance from the sea.</span></footer>
+<script>
+// On a GitHub Pages project site (user.github.io/repo/), link back to the repository.
+(function(){
+  var h = location.hostname, seg = location.pathname.split("/").filter(Boolean)[0];
+  if (/\.github\.io$/.test(h) && seg) {
+    var a = document.getElementById("code");
+    a.href = "https://github.com/" + h.replace(/\.github\.io$/, "") + "/" + seg;
+    a.hidden = false;
+  }
+})();
+</script>
+<script>
+(function(){
+"use strict";
+// Paper-cut scene: real Ventura River skylines (topography notebook). Sky: deep classic cubehelix lavender (x 0.74, #caacf1), lightened toward the horizon and at midday. Sun: vivid cubehelix (start 0.4, rotation -1.0, hue 2.0) mustard at x 0.67.
+var P=[[76,107,141,150,129,97,82,130,194,210,189,122,72,42,26,17,15,13,10,10,15,20,24,33,50,67,79,89,91,101,152,207,259,320,357,351,328,309,329,376,411,331,209,219,226,233,246,216,228,248,219,238,263,283,236,244,278,233,274,337,306,298,320,328,287,229,148,77,30,18,53,122,135,127,91,57,37,34,32,29],[172,190,213,223,234,271,295,333,349,342,348,355,329,288,239,166,125,96,72,54,44,59,88,112,123,131,149,192,207,196,162,180,218,304,418,487,529,567,621,640,561,438,469,509,406,388,396,367,457,461,389,310,359,458,494,520,505,436,358,315,278,244,236,281,307,263,184,96,39,33,86,197,262,317,284,268,249,186,130,88],[735,744,701,695,677,674,694,685,680,674,658,582,510,438,452,511,500,463,431,399,378,415,434,388,361,400,442,433,430,440,429,446,518,574,559,490,428,432,494,501,406,371,462,524,463,467,508,508,515,555,579,616,642,639,638,643,632,595,524,475,414,325,282,244,202,182,142,76,100,200,240,257,304,339,312,268,293,315,304,257],[1016,1007,1000,1015,1078,1141,1183,1183,1164,1133,1140,1177,1183,1175,1156,1047,933,864,794,752,773,759,674,644,691,717,638,566,637,719,739,761,739,692,637,573,546,574,590,586,565,537,502,464,438,441,426,374,324,358,423,452,488,477,414,387,470,524,514,467,398,349,318,240,214,195,203,234,249,270,315,320,320,344,362,345,320,353,363,368],[1081,1041,1028,1073,1101,992,908,897,901,972,1042,1098,1148,1150,1152,1149,1152,1206,1272,1304,1341,1390,1413,1426,1447,1382,1260,1203,1208,1179,1183,1250,1280,1249,1175,1060,916,800,741,716,645,557,478,386,310,306,319,288,261,270,280,279,273,264,266,276,262,232,249,318,391,437,448,436,430,391,373,338,317,301,273,311,368,427,468,487,524,565,579,547],[1205,1231,1267,1308,1374,1471,1596,1715,1772,1777,1802,1806,1755,1733,1713,1674,1660,1616,1541,1446,1388,1367,1343,1398,1431,1388,1372,1377,1381,1385,1411,1438,1411,1388,1378,1307,1238,1158,1091,1070,1051,994,927,874,805,654,527,452,364,318,300,291,264,245,260,270,288,308,297,309,389,459,516,593,688,765,792,796,795,792,802,804,764,722,657,572,519,498,483,472],[1613,1627,1622,1669,1736,1738,1750,1754,1754,1767,1784,1761,1729,1709,1698,1628,1569,1515,1492,1567,1661,1725,1716,1664,1576,1483,1421,1384,1470,1525,1510,1521,1499,1476,1460,1454,1466,1429,1359,1322,1277,1195,1078,937,862,829,859,924,1023,1113,1153,1205,1267,1320,1314,1263,1170,1056,961,789,630,563,505,472,506,537,533,500,475,553,706,817,837,847,836,815,793,789,792,783],[1541,1577,1615,1636,1658,1647,1639,1654,1653,1675,1694,1670,1651,1670,1696,1704,1681,1661,1659,1698,1702,1717,1729,1660,1609,1626,1683,1713,1729,1743,1751,1728,1714,1685,1645,1589,1515,1475,1490,1523,1513,1468,1449,1464,1469,1464,1422,1330,1232,1204,1243,1247,1271,1372,1407,1399,1421,1462,1513,1546,1567,1568,1594,1633,1667,1615,1515,1525,1574,1640,1669,1654,1646,1635,1684,1834,1918,1900,1894,1908],[1518,1516,1478,1469,1481,1476,1463,1485,1551,1607,1618,1622,1635,1666,1713,1751,1794,1845,1899,1950,2002,2037,2079,2141,2183,2204,2177,2157,2173,2212,2259,2232,2172,2144,2120,2141,2183,2230,2249,2210,2133,2110,2100,2074,2080,2063,2023,2011,2041,2025,2013,2026,2026,2046,2045,2012,2018,2052,2077,2087,2041,1953,1907,1864,1849,1846,1777,1645,1575,1587,1606,1647,1706,1771,1850,1915,1935,1932,1946,1977]];
+var DC={s:0.5,r:-1.5,h:1.15,lo:0.08,hi:0.66};
+function chx(x){var phi=2*Math.PI*(DC.s/3+DC.r*x),a=DC.h*x*(1-x)/2,c=Math.cos(phi),s=Math.sin(phi);
+var f=function(v){return Math.round(255*Math.max(0,Math.min(1,v)))};return [f(x+a*(-0.14861*c+1.78277*s)),f(x+a*(-0.29227*c-0.90649*s)),f(x+a*(1.97294*c))]}
+function chv(x){var phi=2*Math.PI*(0.4/3-1.0*x),a=2.0*x*(1-x)/2,c=Math.cos(phi),s=Math.sin(phi);
+var f=function(v){return Math.round(255*Math.max(0,Math.min(1,v)))};return [f(x+a*(-0.14861*c+1.78277*s)),f(x+a*(-0.29227*c-0.90649*s)),f(x+a*(1.97294*c))]}
+function rgb(c){return "rgb("+c.join(",")+")"}
+function lift(c,w){return c.map(function(v){return Math.round(v+(255-v)*w)})}
+function mixT(t,w){return rgb(lift(chx(DC.lo+(DC.hi-DC.lo)*t),w))}
+var W=680,H=330,HZ=150,n=P.length,NS=9,o="";
+o+='<defs><filter id="sh" x="-5%" y="-20%" width="110%" height="140%"><feDropShadow dx="0" dy="-2" stdDeviation="2.2" flood-color="#0b1220" flood-opacity="0.35"/></filter><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">';
+for(var k=0;k<NS;k++)o+='<stop id="st'+k+'" offset="'+(k/(NS-1)*0.38)+'" stop-color="#000"/>';
+o+='</linearGradient></defs><rect width="'+W+'" height="'+H+'" fill="url(#sky)"/><g id="stars">';
+var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+for(var i=0;i<38;i++)o+='<circle cx="'+(rnd()*W).toFixed(1)+'" cy="'+(rnd()*120).toFixed(1)+'" r="'+(0.6+rnd()*0.9).toFixed(2)+'" fill="'+mixT(0.95,0.6)+'"/>';
+o+='</g><circle id="sun" cx="500" cy="160" r="30"/>';
+for(var k=n-1;k>=0;k--){var step=17,amp=128,base=HZ+38+(n-1-k)*step,pts=[];
+for(var i=0;i<P[k].length;i++){var x=i/(P[k].length-1)*W,y=base-P[k][i]/2259*amp*(0.55+0.45*k/(n-1));pts.push(x.toFixed(1)+","+y.toFixed(1));}
+o+='<path d="M0,'+H+' L'+pts.join(" L")+' L'+W+','+H+' Z" fill="'+mixT(0.04+0.78*k/(n-1),0.04*k/(n-1))+'" filter="url(#sh)"/>';}
+for(var j=0;j<3;j++){var y0=H-52+j*17,d="M0,"+H;for(var x=0;x<=W;x+=10){d+=" L"+x+","+(y0+3*Math.sin((x/W)*Math.PI*(3+j)+j)).toFixed(1)}
+o+='<path d="'+d+' L'+W+','+H+' Z" fill="'+mixT(0.02*(2-j),0)+'" filter="url(#sh)"/>';}
+var svg=document.getElementById("scene");svg.innerHTML=o;
+var stops=[];for(var k=0;k<NS;k++)stops.push(document.getElementById("st"+k));
+var sun=document.getElementById("sun"),stars=document.getElementById("stars");
+var period=40,playing=!window.matchMedia("(prefers-reduced-motion: reduce)").matches,phase=0.42,last=null;
+function render(){
+  var h=Math.sin(2*Math.PI*(phase-0.25)),b=(h+1)/2,g=Math.exp(-Math.pow(h/0.38,2));
+  for(var k=0;k<NS;k++){var s=k/(NS-1),x=0.74,w=Math.min(0.5,0.1*b+(0.26+0.1*g)*Math.pow(s,1.2));stops[k].setAttribute("stop-color",rgb(lift(chx(x),w)))}
+  sun.setAttribute("cy",(HZ+40-h*150).toFixed(1));
+  sun.setAttribute("cx",(140+400*phase).toFixed(1));
+  sun.setAttribute("fill",rgb(lift(chv(0.67),0.08*b)));
+  stars.setAttribute("opacity",Math.max(0,Math.pow(1-b,2.5)*0.6-0.1).toFixed(2));
+}
+function tick(ts){if(last!==null&&playing){phase=(phase+(ts-last)/1000/period)%1;}last=ts;render();requestAnimationFrame(tick)}
+var pp=document.getElementById("pp");
+function setBtn(){pp.textContent=playing?"Pause":"Play";pp.setAttribute("aria-label",playing?"Pause the sky":"Play the sky");}
+pp.onclick=function(){playing=!playing;setBtn();};
+setBtn(); render(); requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

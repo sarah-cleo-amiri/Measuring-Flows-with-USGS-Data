@@ -1,0 +1,11 @@
+# Data scripts in src/. Python 3.10 or newer.
+# The scripts need dataretrieval with USGS Water Data APIs v1 support. If the PyPI release is older, use:
+#   pip install -U git+https://github.com/DOI-USGS/dataretrieval-python
+dataretrieval
+numpy
+pandas>=2.0
+scipy
+requests
+matplotlib   # point-in-polygon tests only (matplotlib.path); no plotting
+rasterio     # 02 only: reads the 3DEP tiles and writes the GeoTIFF
+pillow       # 02 only: reads the backup terrain tiles
